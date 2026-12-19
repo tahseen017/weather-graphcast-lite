@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Data (re-downloadable — never commit big CSVs)
+data/
+*.csv
+*.parquet
+*.grib
+
+# Training outputs (keep plots, drop checkpoints)
+results/*.pt
+results/*.pth
+results/*.json
+!results/.gitkeep
+
+# OS / editor
+.DS_Store
+.vscode/
+.ipynb_checkpoints/

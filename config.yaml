@@ -1,0 +1,25 @@
+# GraphCast-Lite config — ALL hyperparams live here, nowhere else.
+# Change these, rerun train.py, no code edits needed.
+
+data:
+  start_date: "2020-01-01"
+  end_date: "2023-12-31"
+  train_end: "2022-12-31"   # train 2020-2022, test 2023 (time split!)
+  cache_path: "data/weather_daily.csv"
+  synthetic: false          # true = offline smoke test, no API calls
+
+model:
+  input_dim: 5              # temp_max, temp_min, precip, wind, day_sin/cos packed below
+  hidden_dim: 64
+  num_graph_layers: 3
+  dropout: 0.1
+
+train:
+  epochs: 50
+  lr: 0.003
+  batch_size: 32            # days per batch (all 20 cities together = 1 graph)
+  seed: 42
+  device: "cpu"             # "cuda" if you have a GPU
+
+eval:
+  metric: "rmse"
