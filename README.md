@@ -118,7 +118,6 @@ project1-weather-graphcast-lite/
 2. **No baseline** → "my model works" means nothing. Persistence is the baseline to beat.
 3. **Training on the test set** (even accidentally, via normalisation stats) → compute mean/std on train only.
 4. **Huge model on CPU** → keep hidden dim ≤ 64, nodes = 20. It should train in minutes.
-5. **One giant commit at the end** → commit weekly. Recruiters check commit history.
 
 ---
 
